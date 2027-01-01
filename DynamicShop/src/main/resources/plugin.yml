@@ -1,0 +1,13 @@
+name: DynamicShop
+version: '1.0'
+main: dynshop.DynamicShop
+api-version: '1.21'
+depend: [Shopkeepers]
+commands:
+  dynshop:
+    description: Dynamic price shop
+    usage: /dynshop <set|info|reset|off>
+    permission: dynshop.admin
+permissions:
+  dynshop.admin:
+    default: op
