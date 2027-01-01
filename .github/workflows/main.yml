@@ -1,21 +1,21 @@
 name: Build Plugin
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip "*.zip"
+      - run: |
+          if ls *.zip 1> /dev/null 2>&1; then
+            unzip -o "*.zip"
+          fi
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
       - run: |
-          if [ -f pom.xml ]; then
-            mvn clean package
-          else
-            mvn -f */pom.xml clean package
-          fi
+          POM_FILE=$(find . -name "pom.xml" | head -n 1)
+          mvn -f "$POM_FILE" clean package
       - uses: actions/upload-artifact@v4
         with:
           name: plugin
